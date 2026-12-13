@@ -1,0 +1,280 @@
+/* KiranaKhata styles.
+   Colours are tokens on :root. Dark mode only swaps the tokens, so every rule below works in both. */
+
+:root {
+  box-sizing: border-box;
+  color-scheme: light dark;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #faf7f2;
+  --card: #fff;
+  --ink: #1d1b16;
+  --mute: #6e675a;
+  --line: #e6dfd2;
+  --acc: #c2410c;
+  --acc-ink: #fff;
+  --ok: #1f7a35;
+  --bad: #c92a2a;
+  --chip: #f3ece0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15130f;
+    --card: #201d17;
+    --ink: #f3eee4;
+    --mute: #a39a88;
+    --line: #352f25;
+    --acc: #ff8a4c;
+    --acc-ink: #1a1006;
+    --ok: #69db7c;
+    --bad: #ff8787;
+    --chip: #2a251c;
+  }
+}
+
+/* Base */
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.45 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px 16px 90px;
+}
+/* long names and notes wrap instead of pushing the page sideways */
+main,
+.grow,
+.hist li span,
+b,
+.sub,
+li {
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: 22px;
+  margin: 4px 0 2px;
+  letter-spacing: -0.3px;
+}
+.sub {
+  color: var(--mute);
+  font-size: 14px;
+  margin: 0 0 14px;
+}
+a:not(.btn) {
+  color: var(--acc);
+}
+:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+}
+
+/* Layout helpers */
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.grow {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.empty {
+  text-align: center;
+  color: var(--mute);
+  padding: 24px 8px;
+}
+
+/* Buttons, inputs and tabs */
+button,
+.btn {
+  padding: 10px 14px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--acc);
+  color: var(--acc-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button.alt,
+.btn.alt {
+  background: var(--chip);
+  color: var(--ink);
+}
+button.listening {
+  background: var(--bad);
+  color: var(--acc-ink);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+input {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+input::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+.row > input.grow {
+  min-width: 140px;
+}
+.tabs {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  display: flex;
+  gap: 6px;
+  background: var(--bg);
+  padding: 8px 0;
+  z-index: 5;
+}
+.tabs button {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+}
+.tabs button.on {
+  background: var(--acc);
+  color: var(--acc-ink);
+  border-color: var(--acc);
+}
+
+/* Ledger */
+[data-open] {
+  min-height: 44px;
+}
+.bal {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.owe {
+  color: var(--bad);
+}
+.clear {
+  color: var(--ok);
+}
+.low {
+  background: var(--bad);
+  color: var(--acc-ink);
+  border-radius: 99px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.hist {
+  font-size: 13px;
+  color: var(--mute);
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hist li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border-top: 1px dashed var(--line);
+}
+.hist li span:last-child {
+  white-space: nowrap;
+  flex: none;
+}
+
+/* Stock */
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.qty button {
+  width: 44px;
+  padding: 8px 0;
+}
+
+/* Summary */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.stats .stat:first-child {
+  grid-column: 1 / -1;
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+.stat b {
+  display: block;
+  font-size: clamp(17px, 5.4vw, 24px);
+  font-variant-numeric: tabular-nums;
+}
+.stat span {
+  color: var(--mute);
+  font-size: 13px;
+}
+
+/* First-visit box */
+.hero {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 8px 0 12px;
+}
+.hero h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  letter-spacing: -0.2px;
+}
+.hero p {
+  margin: 0 0 12px;
+  color: var(--mute);
+}
+.chip {
+  background: var(--chip);
+  border-radius: 99px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
