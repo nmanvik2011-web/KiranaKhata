@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#c2410c">
+  <title>KiranaKhata – Udhaar &amp; Stock for Local Shops</title>
+  <meta name="description" content="KiranaKhata: a voice-first udhaar ledger and stock alerts for neighbourhood shops. Free, no login, works offline.">
+  <meta property="og:title" content="KiranaKhata – talk to your udhaar notebook">
+  <meta property="og:description" content="Say “Sharma ji ko 200 udhaar diya” and it’s recorded. Hindi, Hinglish or English. Free, no login.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main>
+    <header class="row">
+      <h1 class="grow">🛒 KiranaKhata</h1>
+      <button class="alt" id="lang" aria-label="Switch language">हिन्दी</button>
+    </header>
+    <p class="sub">Udhaar ledger and stock alerts for your neighbourhood shop. Works offline on any phone.</p>
+
+    <!-- shown only while the ledger is empty -->
+    <section class="hero" id="hero">
+      <h2>Say it. It’s in the ledger.</h2>
+      <p>Shopkeepers don’t have time for forms. Speak or type “Sharma ji ko 200 udhaar diya” and KiranaKhata records it, tracks who owes you, and sets up the reminder in one tap.</p>
+      <div class="row"><button id="demo0">Try with demo data</button><span class="chip">Free</span><span class="chip">No login</span><span class="chip">Works offline</span></div>
+    </section>
+
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <button data-t="ledger" class="on">Udhaar</button>
+      <button data-t="stock">Stock</button>
+      <button data-t="sum">Summary</button>
+    </nav>
+
+    <!-- the active screen is drawn here by app.js -->
+    <div id="view"></div>
+
+    <footer class="sub" style="text-align:center;margin-top:24px">Built by Manvik for Rack It Up 2026. Your ledger stays on your device. <a href="#check">Self-check</a> · <a href="#help">Help</a></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
