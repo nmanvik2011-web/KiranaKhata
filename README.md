@@ -5,17 +5,6 @@
 Live demo: _paste your deployed link here_ · Built solo for Rack It Up 2026 (Local Business & Commerce) by Manvik
 
 
-<p align="center">
-  <img src="docs/screenshots/01-home.webp" width="190" alt="The first screen, with example sentences to try">
-  <img src="docs/screenshots/02-ledger.webp" width="190" alt="A customer with reminder, statement and payment buttons">
-  <img src="docs/screenshots/03-statement.webp" width="190" alt="The statement a customer sees, with a Pay by UPI button">
-</p>
-<p align="center">
-  <img src="docs/screenshots/04-summary.webp" width="190" alt="The summary, shop details and backup">
-  <img src="docs/screenshots/05-dark.webp" width="190" alt="Dark mode">
-  <img src="docs/screenshots/06-hindi.webp" width="190" alt="The Hindi interface">
-</p>
-
 ## The problem
 Small shops in India run on credit (*udhaar*). The record is usually a paper notebook or the shopkeeper's memory. Entries are slow to write while a queue waits, easy to lose, and awkward to chase. Nobody stops to fill in a form, so the debt goes unrecorded.
 
