@@ -4,7 +4,6 @@
 
 Live demo: _paste your deployed link here_ · Built solo for Rack It Up 2026 (Local Business & Commerce) by Manvik
 
-[Deploy guide](docs/DEPLOY.md) · [User guide](docs/USER-GUIDE.md) · [हिंदी गाइड](docs/USER-GUIDE.hi.md) · [Architecture](docs/ARCHITECTURE.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
 
 <p align="center">
   <img src="docs/screenshots/01-home.webp" width="190" alt="The first screen, with example sentences to try">
